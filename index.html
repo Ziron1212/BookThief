@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Книжный вор — Литературный путеводитель</title>
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --paper-alt: #ede5d6;
+      --surface: #ffffff;
+      --border: #d8cebe;
+      --ink: #1f242d;
+      --muted: #5a5f66;
+      --primary: #2b4c7e;      /* Берлинский синий */
+      --primary-soft: #e6edf6;
+      --accent: #9e2a2b;       /* Бордовый переплёт */
+      --accent-soft: #f6e6e6;
+      --brass: #a67c37;
+      --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: "Trebuchet MS", "Calibri", Verdana, sans-serif;
+    }
+
+    body[data-mood="snow"] {
+      --paper: #f2f5f8;
+      --paper-alt: #e4ebf2;
+      --primary: #2b4c7e;
+      --accent: #4c6f91;
+    }
+    body[data-mood="ink"] {
+      --paper: #f4f1ea;
+      --paper-alt: #e7e1d5;
+      --primary: #262930;
+      --accent: #7a5c32;
+    }
+    body[data-mood="crimson"] {
+      --paper: #f6f1e7;
+      --paper-alt: #ede5d6;
+      --primary: #2b4c7e;
+      --accent: #9e2a2b;
+    }
+    body[data-mood="choco"] {
+      --paper: #f7f0e6;
+      --paper-alt: #ebe0d0;
+      --primary: #6b442a;
+      --accent: #8c5a3c;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+      transition: background 0.35s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* MASTHEAD HEADER */
+    .masthead {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+    }
+    .masthead-top {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .masthead-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .masthead-title {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 4px 0 0;
+      color: var(--ink);
+    }
+    .nav-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .mood-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .mood-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .mood-dot.active { border-color: var(--ink); transform: scale(1.12); }
+
+    /* CONTAINER & CHAPTERS */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .chapter {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 38px;
+    }
+    .chapter-num {
+      display: inline-block;
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+    h1, h2, h3 {
+      font-family: var(--serif);
+      margin: 0 0 12px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); }
+    .sub-lead {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    /* BOOK-SPREAD HERO */
+    .spread-hero {
+      padding: 56px 0 68px;
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .cover-frame {
+      background: var(--surface);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 38px rgba(31, 36, 45, 0.14);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .cover-frame img {
+      width: 100%;
+      display: block;
+    }
+    .spread-hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      margin-bottom: 14px;
+    }
+    .spread-hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .quote-note {
+      background: var(--surface);
+      border-top: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding: 16px 20px;
+      margin: 22px 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.08rem;
+    }
+    .quote-note span {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .meta-chip {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--primary);
+      transition: all 0.2s;
+      font-family: var(--sans);
+    }
+    .btn-fill {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-fill:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-line {
+      background: var(--surface);
+      color: var(--primary);
+    }
+    .btn-line:hover { background: var(--primary-soft); }
+
+    /* GRIDS & CARDS */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(31, 36, 45, 0.05);
+    }
+    .paper-card.accent-top { border-top-color: var(--accent); }
+    .paper-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .paper-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .paper-card.accent-top .card-kicker { color: var(--accent); }
+
+    /* TABLE */
+    .lit-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 26px;
+    }
+    .lit-table th, .lit-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+    .lit-table th {
+      background: var(--paper-alt);
+      color: var(--primary);
+      font-family: var(--serif);
+      font-size: 0.98rem;
+    }
+    .lit-table td:first-child { font-weight: 700; width: 22%; }
+
+    /* WHITEWASH INTERACTIVE */
+    .whitewash-panel {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .sheet-demo {
+      background: #2b2424;
+      color: #e6d8d8;
+      padding: 20px 22px;
+      border: 1px solid #593535;
+      font-family: var(--serif);
+      transition: all 0.5s ease;
+    }
+    .sheet-demo.washed {
+      background: #faf6ee;
+      color: #1f242d;
+      border-color: var(--brass);
+    }
+    .sheet-demo small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+    .sheet-demo p { margin: 0; font-size: 1.02rem; }
+
+    /* PALETTE CARDS */
+    .swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(31, 36, 45, 0.1);
+    }
+    .swatch-top {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 0.95rem;
+    }
+    .swatch-body { padding: 16px; font-size: 0.9rem; color: var(--muted); }
+    .swatch-body p { margin: 0 0 8px; }
+    .swatch-body strong { color: var(--ink); }
+
+    /* BOOK SHELF */
+    .shelf-layout {
+      display: grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shelf-list { display: flex; flex-direction: column; gap: 8px; }
+    .shelf-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid transparent;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--ink);
+      transition: all 0.18s;
+    }
+    .shelf-btn:hover { background: var(--paper-alt); }
+    .shelf-btn.active {
+      border-left-color: var(--accent);
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(31, 36, 45, 0.08);
+    }
+    .shelf-view {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      min-height: 260px;
+    }
+    .shelf-view .book-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .shelf-view .book-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--paper);
+      border-left: 3px solid var(--accent);
+      font-family: var(--serif);
+      font-style: italic;
+    }
+
+    /* VIDEO */
+    .cinema-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(31, 36, 45, 0.12);
+    }
+    .cinema-frame video {
+      width: 100%;
+      display: block;
+      max-height: 580px;
+      background: #141414;
+    }
+
+    /* QUIZ */
+    .quiz-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      padding: 28px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .quiz-title {
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      margin-bottom: 18px;
+    }
+    .quiz-list { display: grid; gap: 10px; margin-bottom: 16px; }
+    .q-choice {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .q-choice:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .q-choice.ok { background: #e4f3e8; border-color: #2f7d46; color: #1b4d2a; font-weight: 700; }
+    .q-choice.no { background: #fae6e6; border-color: #9e2a2b; color: #701a1b; }
+    .q-msg { min-height: 44px; color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    .q-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      padding: 34px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 880px) {
+      .spread-hero, .grid-2, .grid-3, .grid-4, .whitewash-panel, .shelf-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-mood="crimson">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="masthead-kicker">Индивидуальный проект по литературе · 10 класс</div>
+      <div class="masthead-title">Маркус Зусак · «Книжный вор»</div>
+    </div>
+    <div class="nav-bar">
+      <nav class="nav-links">
+        <a href="#narrator">I. Рассказчик</a>
+        <a href="#words">II. Сила слова</a>
+        <a href="#palette">III. Палитра</a>
+        <a href="#books">IV. Книги Лизель</a>
+        <a href="#symbols">V. Символы</a>
+        <a href="#trailer">VI. Буктрейлер</a>
+        <a href="#quiz">VII. Тест</a>
+      </nav>
+      <div class="mood-bar" title="Переключить цветовую атмосферу страницы">
+        <span>Оттенок неба:</span>
+        <button class="mood-dot" data-mood-set="snow" style="background:#dce6f0" aria-label="Белый"></button>
+        <button class="mood-dot" data-mood-set="ink" style="background:#262930" aria-label="Чёрный"></button>
+        <button class="mood-dot active" data-mood-set="crimson" style="background:#9e2a2b" aria-label="Красный"></button>
+        <button class="mood-dot" data-mood-set="choco" style="background:#7a5038" aria-label="Шоколадный"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="spread-hero chapter">
+      <div class="cover-frame">
+        <img src="cover.png" alt="Обложка романа Маркуса Зусака «Книжный вор»" />
+      </div>
+      <div>
+        <div class="chapter-num">Литературное исследование · 2005</div>
+        <h1>Сила слова в бесчеловечном мире: <em>«Книжный вор»</em></h1>
+        <p class="sub-lead">
+          Почему историю о Германии 1939–1943 годов рассказывает сострадающая Смерть, как работает цветовая
+          символика неба и почему одно и то же слово способно подчинять миллионы и спасать человеческую душу.
+        </p>
+        <div class="quote-note" id="heroQuote">
+          «Сначала — цвета. Потом — люди. Обычно я именно так вижу мир.»
+          <span>— Смерть, пролог романа</span>
+        </div>
+        <div class="meta-strip">
+          <span class="meta-chip">Роман М. Зусака (2005)</span>
+          <span class="meta-chip">Молькинг, 1939–1943</span>
+          <span class="meta-chip">Автономный путеводитель</span>
+        </div>
+        <div class="btn-group">
+          <a href="#narrator" class="btn btn-fill">Читать разбор</a>
+          <a href="#trailer" class="btn btn-line">Смотреть буктрейлер</a>
+          <a href="#quiz" class="btn btn-line">Пройти тест</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. NARRATOR -->
+    <section id="narrator" class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-num">Глава I · Повествовательная оптика</div>
+        <h2>Образ Смерти-рассказчика</h2>
+        <p class="sub-lead">
+          Вопреки фольклорному образу скелета с косой, у Маркуса Зусака Смерть — усталый, ироничный и
+          поразительно человечный свидетель истории.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="paper-card">
+          <span class="card-kicker">Наблюдение 01</span>
+          <h3>«Посмотрите в зеркало»</h3>
+          <p>У рассказчика нет чёрного плаща и косы. Он не сеет смерть сам — он лишь бережно выносит души тех, кого погубили люди.</p>
+        </div>
+        <div class="paper-card accent-top">
+          <span class="card-kicker">Наблюдение 02</span>
+          <h3>Приём пролепсиса</h3>
+          <p>Смерть заранее открывает гибель Руди и Химмель-штрассе, чтобы читатель думал не о том «кто выживет», а о том «как люди умели любить».</p>
+        </div>
+        <div class="paper-card">
+          <span class="card-kicker">Наблюдение 03</span>
+          <h3>Хранитель памяти</h3>
+          <p>В финале именно Смерть подбирает потерянную в руинах тетрадь Лизель и спустя десятилетия возвращает ей её историю.</p>
+        </div>
+      </div>
+
+      <table class="lit-table">
+        <thead>
+          <tr>
+            <th>Критерий</th>
+            <th>Традиционный образ в культуре</th>
+            <th>Смерть-рассказчик в романе М. Зусака</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Внешний облик</td>
+            <td>Скелет в тёмном балахоне с косой, вызывающий ужас.</td>
+            <td>Невидимое присутствие, зеркало человеческой души.</td>
+          </tr>
+          <tr>
+            <td>Отношение к людям</td>
+            <td>Холодное равнодушие или злорадство.</td>
+            <td>Усталость от войн, сострадание и тихая нежность к душам.</td>
+          </tr>
+          <tr>
+            <td>Способ выдержать боль</td>
+            <td>Отсутствует: эмоций нет.</td>
+            <td>Отвлекается от ужасов войны, всматриваясь в цвета неба.</td>
+          </tr>
+          <tr>
+            <td>Итоговая мысль</td>
+            <td>Торжество неизбежного конца.</td>
+            <td>«Люди не перестают меня преследовать» — изумление перед добром и злом.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- II. WORDS -->
+    <section id="words" class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-num">Глава II · Центральный конфликт</div>
+        <h2>Двойственная сила слова</h2>
+        <p class="sub-lead">
+          «Я ненавидела слова и любила их, и надеюсь, что составила их правильно» — в этих словах Лизель
+          заключён главный нерв всего романа.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="paper-card accent-top">
+          <span class="card-kicker">Полюс 1 · Слово-оружие</span>
+          <h3>Пропаганда и подчинение</h3>
+          <p>
+            Лозунги на площадях, нацистские газеты, марши и «Майн кампф». В притче Макса фюрер показан как
+            «садовник слов», засеявший страну семенами ненависти. Кульминация — костёр из книг 20 апреля 1940 года.
+          </p>
+        </div>
+        <div class="paper-card">
+          <span class="card-kicker">Полюс 2 · Слово-спасение</span>
+          <h3>Память, утешение и свобода</h3>
+          <p>
+            Уроки чтения Ганса Хубермана на стене подвала, чтение Лизель вслух соседям в бомбоубежище и её
+            собственная рукопись «Книжный вор», удержавшая девочку в подвале в ночь бомбёжки.
+          </p>
+        </div>
+      </div>
+
+      <div class="whitewash-panel">
+        <div>
+          <span class="card-kicker">Интерактивный эпизод · Жест Макса Ванденбурга</span>
+          <h3>Сказка поверх закрашенной ненависти</h3>
+          <p style="color:var(--muted);margin:0 0 14px;font-size:0.95rem;">
+            Не имея чистой бумаги в подвале, Макс закрашивает белой краской страницы «Майн кампф» и пишет
+            поверх пропаганды притчу «Сотрясательница слов» для Лизель.
+          </p>
+          <div class="sheet-demo" id="sheetDemo">
+            <small id="sheetLabel">СТРАНИЦА ПРОПАГАНДЫ · ДО ЗАКРАШИВАНИЯ</small>
+            <p id="sheetText">«Слова, превращённые в приказы. Текст, делящий людей на “своих” и “чужих”, требующий страха и слепого подчинения...»</p>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-fill" id="washBtn">Закрасить белой краской</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- III. PALETTE -->
+    <section id="palette" class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-num">Глава III · Цветопись</div>
+        <h2>«Палитра Смерти»: 4 цвета романа</h2>
+        <p class="sub-lead">
+          Белый, чёрный и красный — цвета флага эпохи, которым автор возвращает живой человеческий смысл.
+          Нажмите на любую карточку, чтобы сменить оттенок страницы.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="swatch-card" data-mood-set="snow">
+          <div class="swatch-top" style="background:#e8eef4;color:#1f242d;">БЕЛЫЙ</div>
+          <div class="swatch-body">
+            <p><strong>Сцена:</strong> зима 1939 г., похороны брата и первая книга на снегу.</p>
+            <p><strong>Смысл:</strong> ослепляющий холод утраты и «чистый лист» судьбы.</p>
+          </div>
+        </div>
+        <div class="swatch-card" data-mood-set="ink">
+          <div class="swatch-top" style="background:#262930;color:#f6f1e7;">ЧЁРНЫЙ</div>
+          <div class="swatch-body">
+            <p><strong>Сцена:</strong> пепел костров из книг, крушение самолёта, ночные налёты.</p>
+            <p><strong>Смысл:</strong> тьма войны и защитная темнота подвала Хуберманов.</p>
+          </div>
+        </div>
+        <div class="swatch-card" data-mood-set="crimson">
+          <div class="swatch-top" style="background:#9e2a2b;color:#f6f1e7;">КРАСНЫЙ</div>
+          <div class="swatch-body">
+            <p><strong>Сцена:</strong> октябрь 1943 г., багровое небо над Химмель-штрассе.</p>
+            <p><strong>Смысл:</strong> пожар, трагедия и одновременно биение живого сердца.</p>
+          </div>
+        </div>
+        <div class="swatch-card" data-mood-set="choco">
+          <div class="swatch-top" style="background:#7a5038;color:#f6f1e7;">ШОКОЛАДНЫЙ</div>
+          <div class="swatch-body">
+            <p><strong>Сцена:</strong> финал романа, тихая смерть постаревшей Лизель.</p>
+            <p><strong>Смысл:</strong> любимый цвет Смерти — тепло, покой и примирение.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IV. BOOKS -->
+    <section id="books" class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-num">Глава IV · Эволюция героини</div>
+        <h2>Книжная полка Лизель Мемингер</h2>
+        <p class="sub-lead">
+          Выберите книгу слева, чтобы проследить путь Лизель от первой украденной книги до собственной рукописи.
+        </p>
+      </div>
+
+      <div class="shelf-layout">
+        <div class="shelf-list" id="shelfList"></div>
+        <div class="shelf-view" id="shelfView"></div>
+      </div>
+    </section>
+
+    <!-- V. SYMBOLS -->
+    <section id="symbols" class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-num">Глава V · Предметный мир</div>
+        <h2>Ключевые символы романа</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="paper-card">
+          <span class="card-kicker">Память и верность</span>
+          <h3>Аккордеон Ганса Хубермана</h3>
+          <p>Достался Гансу от еврея Эрика Ванденбурга, спасшего его в Первую мировую. Музыка аккордеона воплощает душевное тепло приёмного отца и верность данному слову.</p>
+        </div>
+        <div class="paper-card accent-top">
+          <span class="card-kicker">Горькая ирония</span>
+          <h3>Химмель-штрассе («Небесная улица»)</h3>
+          <p>В переводе с немецкого «Химмель» — небо, рай. Бедная улица военного городка не похожа на рай, но именно там Лизель обретает настоящую семью.</p>
+        </div>
+        <div class="paper-card accent-top">
+          <span class="card-kicker">Нравственный верх</span>
+          <h3>Подвал Хуберманов</h3>
+          <p>Парадокс пространства: под землёй, в тесноте и холоде, люди оказываются нравственно выше мира пропаганды наверху.</p>
+        </div>
+        <div class="paper-card">
+          <span class="card-kicker">Воображение</span>
+          <h3>Небо, описанное словами</h3>
+          <p>Месяцами не выходя из подвала, Макс просит Лизель описывать погоду. Девочка приносит ему небо в словах — «как помятая бумага», «серое, как грязная вода».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VI. TRAILER -->
+    <section id="trailer" class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-num">Проектный продукт · Видео</div>
+        <h2>Авторский буктрейлер (45 секунд)</h2>
+        <p class="sub-lead">
+          Full HD ролик, выстроенный по цветовой драматургии романа: Белый → Чёрный → Свет подвала → Красный.
+        </p>
+      </div>
+      <div class="cinema-frame">
+        <video controls preload="metadata" poster="cover.png">
+          <source src="trailer.mp4" type="video/mp4" />
+          Откройте файл <code>trailer.mp4</code> напрямую.
+        </video>
+      </div>
+    </section>
+
+    <!-- VII. QUIZ -->
+    <section id="quiz" class="chapter" style="border-bottom:none;">
+      <div class="chapter-head">
+        <div class="chapter-num">Интерактивная проверка</div>
+        <h2>Тест по роману «Книжный вор»</h2>
+        <p class="sub-lead">6 вопросов на понимание образов, композиции и цветовой символики.</p>
+      </div>
+
+      <div class="quiz-wrap">
+        <div class="quiz-title" id="qTitle"></div>
+        <div class="quiz-list" id="qList"></div>
+        <div class="q-msg" id="qMsg"></div>
+        <div class="q-bar">
+          <span id="qProg">Вопрос 1 из 6</span>
+          <button class="btn btn-fill" id="qNext" style="display:none;padding:8px 18px;font-size:0.86rem;">Следующий вопрос →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Индивидуальный проект по литературе · 10 класс</strong></p>
+    <p>МБОУ «Средняя общеобразовательная школа № 4» · 2026</p>
+  </footer>
+
+  <script>
+    const moodQuotes = {
+      snow: ['«Ослепительно белый снег. На нём чёрный прямоугольник книги — как первый след человеческой памяти.»', '— Белый · Зима 1939 года'],
+      ink: ['«Они сжигали слова на площади, но пепел не мог уничтожить то, что уже поселилось в человеческом сердце.»', '— Чёрный · Костёр из книг и защитная темнота подвала'],
+      crimson: ['«Сначала — цвета. Потом — люди. Обычно я именно так вижу мир.»', '— Смерть, пролог романа'],
+      choco: ['«Небо было тёмно-шоколадным — мой любимый цвет. Люди не перестают меня преследовать.»', '— Шоколадный · Финал романа']
+    };
+
+    function applyMood(mood) {
+      document.body.setAttribute('data-mood', mood);
+      document.querySelectorAll('.mood-dot').forEach(b => b.classList.toggle('active', b.dataset.moodSet === mood));
+      const [q, s] = moodQuotes[mood] || moodQuotes.crimson;
+      document.getElementById('heroQuote').innerHTML = `${q}<span>${s}</span>`;
+    }
+    document.querySelectorAll('[data-mood-set]').forEach(el => {
+      el.addEventListener('click', () => applyMood(el.dataset.moodSet));
+    });
+
+    // Жест Макса
+    let washed = false;
+    const washBtn = document.getElementById('washBtn');
+    const sheetDemo = document.getElementById('sheetDemo');
+    washBtn.addEventListener('click', () => {
+      washed = !washed;
+      sheetDemo.classList.toggle('washed', washed);
+      document.getElementById('sheetLabel').textContent = washed
+        ? 'ПОВЕРХ БЕЛОЙ КРАСКИ · ПРИТЧА «СОТРЯСАТЕЛЬНИЦА СЛОВ»'
+        : 'СТРАНИЦА ПРОПАГАНДЫ · ДО ЗАКРАШИВАНИЯ';
+      document.getElementById('sheetText').textContent = washed
+        ? '«Она не сдалась и вырастила дерево из живых слов, которое не смогли срубить никакие топоры пропаганды. Так страница ненависти стала чистым листом для дружбы.»'
+        : '«Слова, превращённые в приказы. Текст, делящий людей на “своих” и “чужих”, требующий страха и слепого подчинения...»';
+      washBtn.textContent = washed ? 'Вернуть исходную страницу' : 'Закрасить белой краской';
+    });
+
+    // Полка книг
+    const books = [
+      {
+        title: '«Наставление могильщику»',
+        tag: 'Книга 1 · Январь 1939 · Снег у могилы брата',
+        text: 'Лизель ещё не умеет читать, но подбирает книгу как последнюю нить, связывающую её с братом и матерью. Именно по ней Ганс Хуберман учит девочку буквам в подвале.',
+        note: 'Значение: начало пути к слову и обретение нового дома.'
+      },
+      {
+        title: '«Пожатие плеч»',
+        tag: 'Книга 2 · Апрель 1940 · Костёр на площади',
+        text: 'Первый осознанный бунт против диктатуры. Обжигая грудь горячей обложкой, Лизель вытаскивает книгу из дымящегося костра, и это замечает Ильза Герман.',
+        note: 'Значение: тихое сопротивление уничтожению культуры.'
+      },
+      {
+        title: '«Свистун»',
+        tag: 'Книга 3 · 1941–1942 · Библиотека Ильзы Герман',
+        text: 'Именно эту книгу Лизель читает вслух перепуганным соседям в бомбоубежище во время налёта. Её голос заглушает вой сирен и объединяет людей.',
+        note: 'Значение: слово как щит против страха и отчаяния.'
+      },
+      {
+        title: '«Переносчик снов»',
+        tag: 'Книга 4 · 1942 · Чтение тяжелобольному Максу',
+        text: 'Когда Макс впадает в беспамятство, Лизель каждый день читает ему вслух. Живое слово становится нитью, удерживающей друга в жизни.',
+        note: 'Значение: верность, милосердие и сила человеческого голоса.'
+      },
+      {
+        title: '«Сотрясательница слов»',
+        tag: 'Книга 5 · 1942 · Самодельная книга Макса',
+        text: 'Написана Максом поверх закрашенных белой краской страниц «Майн кампф» — аллегория победы человеческой фантазии и дружбы над идеологией.',
+        note: 'Значение: живое слово сильнее любого текста ненависти.'
+      },
+      {
+        title: '«Книжный вор» (рукопись Лизель)',
+        tag: 'Книга 6 · Октябрь 1943 · Подвал на Химмель-штрассе',
+        text: 'Собственная тетрадь Лизель, в которой она записывает историю своей семьи. Работа над ней удерживает девочку в подвале в ночь бомбардировки и спасает ей жизнь.',
+        note: 'Значение: обретение собственного голоса и бессмертие памяти.'
+      }
+    ];
+
+    const listEl = document.getElementById('shelfList');
+    const viewEl = document.getElementById('shelfView');
+    function openBook(idx) {
+      const b = books[idx];
+      document.querySelectorAll('.shelf-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+      viewEl.innerHTML = `
+        <div class="book-tag">${b.tag}</div>
+        <h3>${b.title}</h3>
+        <p style="color:var(--muted);margin:0;">${b.text}</p>
+        <div class="book-note">${b.note}</div>
+      `;
+    }
+    books.forEach((b, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'shelf-btn';
+      btn.textContent = `${i + 1}. ${b.title}`;
+      btn.addEventListener('click', () => openBook(i));
+      listEl.appendChild(btn);
+    });
+    openBook(0);
+
+    // Тест
+    const quiz = [
+      {
+        q: '1. Кто является рассказчиком в романе М. Зусака «Книжный вор»?',
+        opts: ['Лизель Мемингер в старости', 'Смерть — усталый и сострадающий наблюдатель', 'Ганс Хуберман', 'Неизвестный историк'],
+        ans: 1,
+        exp: 'Верно! Образ сострадающей Смерти — главное художественное открытие романа.'
+      },
+      {
+        q: '2. Зачем Смерть постоянно всматривается в цвета неба?',
+        opts: ['Чтобы предсказывать погоду', 'Чтобы отвлечься от ужаса человеческих войн', 'Потому что он не различает лица', 'По правилам своей службы'],
+        ans: 1,
+        exp: 'Точно! Цвета неба дают рассказчику передышку среди трагедии войны.'
+      },
+      {
+        q: '3. Какие три цвета образуют главную триаду встреч Смерти с Лизель?',
+        opts: ['Синий, зелёный, жёлтый', 'Белый, чёрный, красный', 'Серый, золотой, алый', 'Белый, синий, красный'],
+        ans: 1,
+        exp: 'Да! Это переосмысленные цвета флага эпохи: белый, чёрный и красный.'
+      },
+      {
+        q: '4. Как Макс Ванденбург создал книгу «Сотрясательница слов»?',
+        opts: ['Купил в книжной лавке', 'Закрасил белой краской страницы «Майн кампф» и написал поверх', 'Переписал стихи немецких поэтов', 'Вырезал заметки из газет'],
+        ans: 1,
+        exp: 'Верно! Это центральный символический жест победы живого слова над пропагандой.'
+      },
+      {
+        q: '5. Что означает название улицы Химмель-штрассе?',
+        opts: ['Книжная улица', 'Небесная (Райская) улица', 'Северная улица', 'Тихая улица'],
+        ans: 1,
+        exp: 'Именно! Горькая ирония: на бедной улице Лизель находит настоящую любовь.'
+      },
+      {
+        q: '6. Какой цвет Смерть называет своим любимым в финале?',
+        opts: ['Алый', 'Снежно-белый', 'Тёмно-шоколадный', 'Изумрудный'],
+        ans: 2,
+        exp: 'Верно! Тёмно-шоколадный символизирует тепло, покой и примирение.'
+      }
+    ];
+
+    let qi = 0, sc = 0;
+    const qTitle = document.getElementById('qTitle');
+    const qList = document.getElementById('qList');
+    const qMsg = document.getElementById('qMsg');
+    const qProg = document.getElementById('qProg');
+    const qNext = document.getElementById('qNext');
+
+    function drawQuiz() {
+      if (qi >= quiz.length) {
+        qTitle.textContent = `Тест завершён! Результат: ${sc} из ${quiz.length}`;
+        qList.innerHTML = '';
+        qMsg.textContent = sc >= 5
+          ? 'Отличный результат! Вы глубоко понимаете художественный мир романа «Книжный вор».'
+          : 'Хороший результат! Просмотрите главы путеводителя и попробуйте снова.';
+        qProg.textContent = 'Итог';
+        qNext.style.display = 'inline-block';
+        qNext.textContent = 'Пройти заново';
+        return;
+      }
+      const cur = quiz[qi];
+      qTitle.textContent = cur.q;
+      qList.innerHTML = '';
+      qMsg.textContent = '';
+      qProg.textContent = `Вопрос ${qi + 1} из ${quiz.length} · Верно: ${sc}`;
+      qNext.style.display = 'none';
+      qNext.textContent = 'Следующий вопрос →';
+      cur.opts.forEach((txt, i) => {
+        const b = document.createElement('button');
+        b.className = 'q-choice';
+        b.textContent = txt;
+        b.addEventListener('click', () => {
+          const all = qList.querySelectorAll('.q-choice');
+          all.forEach(x => x.disabled = true);
+          if (i === cur.ans) { b.classList.add('ok'); sc++; qMsg.textContent = cur.exp; }
+          else { b.classList.add('no'); all[cur.ans].classList.add('ok'); qMsg.textContent = 'Не совсем так. ' + cur.exp; }
+          qNext.style.display = 'inline-block';
+        });
+        qList.appendChild(b);
+      });
+    }
+    qNext.addEventListener('click', () => {
+      if (qi >= quiz.length) { qi = 0; sc = 0; } else { qi++; }
+      drawQuiz();
+    });
+    drawQuiz();
+  </script>
+</body>
+</html>
